@@ -48,12 +48,12 @@ const deleteNoteTool = new Tool({
     },
 })
 
-const actor = Actor.fromClaims({ userId: process.env['EVAL_USER_ID'] ?? '' })
+const userId = process.env['EVAL_USER_ID']
 
-if (!actor) throw new Error('[notes-evals] set EVAL_USER_ID to the user who owns the eval chats')
+if (!userId) throw new Error('[notes-evals] set EVAL_USER_ID to the user who owns the eval chats')
 
 const agent = openloopsAgent({
-    actor,
+    actor: Actor.fromClaims({ userId }),
     tools: [findNoteTool, deleteNoteTool],
     createAgent: ({ tools }) => new Agent({ loop: new AgiLoop(), tools }),
 })

@@ -33,7 +33,7 @@ const cases = [
 ]
 
 const agent = openloopsAgent({
-    actor: Actor.fromClaims({ userId: process.env.EVAL_USER_ID })!,
+    actor: Actor.fromClaims({ userId: process.env.EVAL_USER_ID! }),
     tools: [findNoteTool],
     createAgent: ({ tools }) => new Agent({ loop: new AgiLoop(), tools }),
 })
@@ -222,6 +222,9 @@ terminal takes them and never when `NO_COLOR` is set.
 - It does not read what `openloops` persisted. The transcript comes from the tools it wrapped and
   from the result of each `agent.run`, so there is nothing to clean up in your database and nothing
   to configure.
+- It records the tools you hand to `openloopsAgent`. A tool that comes from a user's MCP server is
+  built inside the run, so its calls are not in `calls`. The approval question for a server the
+  user has not trusted yet *is* in `asks`, because that is a turn that ended waiting for the user.
 - It does not score answers with a model. A check is a plain function; write one that calls a model
   if you want that.
 - It does not evaluate skills or loops on their own, only an agent through `agent.run`.
