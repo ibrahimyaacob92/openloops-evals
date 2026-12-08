@@ -52,6 +52,10 @@ openloops-evals · anthropic/claude-haiku-5-5
 1 case · 1 passed · 0 failed · 4.1s
 ```
 
+Run it with `node evals/notes.eval.ts`: Node 22.18 and newer strip the types themselves, and
+`ts-node` or `tsx` work the same way. It needs what any real run needs, a database and a provider
+key; [running the same cases with neither](#running-without-mongodb-a-key-or-tokens) is below.
+
 `openloopsAgent` wraps your tools so every call is recorded, builds a fresh `Agent` for each case
 (one `Agent` per conversation is the rule of the harness) and sends the model of the run in the run
 options, so the same cases run again on another model by changing one line.
