@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tsbuildinfo
+*.tgz
+
+# The notes of the exercise this repository came from, not part of the package.
+BRIEF.md
+CLAUDE.md

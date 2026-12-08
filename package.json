@@ -1,0 +1,60 @@
+{
+    "name": "openloops-evals",
+    "version": "0.1.0",
+    "description": "Evals for agents built on openloops: define cases, run them against a swappable model, assert on the tools the agent called and the approvals it waited for, and print a report",
+    "license": "Apache-2.0",
+    "author": "Ibrahim Yaacob",
+    "type": "module",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./agent": {
+            "types": "./dist/agent.d.ts",
+            "default": "./dist/agent.js"
+        }
+    },
+    "files": [
+        "dist",
+        "examples",
+        "README.md",
+        "LICENSE"
+    ],
+    "scripts": {
+        "build": "tsc --project tsconfig.build.json",
+        "prepublishOnly": "npm run build",
+        "typecheck": "tsc --noEmit",
+        "test": "tsc --noEmit && node --test --test-reporter=spec \"tests/*.test.ts\"",
+        "example": "npm run build && node examples/notes.eval.ts"
+    },
+    "peerDependencies": {
+        "nanosaas": "^0.15.0",
+        "openloops": ">=0.27.0 <1"
+    },
+    "devDependencies": {
+        "@types/node": "^22.19.0",
+        "nanosaas": "0.15.0",
+        "openloops": "^0.27.0",
+        "typescript": "^6.0.3"
+    },
+    "engines": {
+        "node": ">=22.0.0"
+    },
+    "keywords": [
+        "openloops",
+        "evals",
+        "eval",
+        "agent-testing",
+        "ai-agents",
+        "tool-calling",
+        "llm",
+        "typescript"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ibrahimyaacob92/openloops-evals.git"
+    }
+}
