@@ -6,3 +6,6 @@ dist/
 # The notes of the exercise this repository came from, not part of the package.
 BRIEF.md
 CLAUDE.md
+
+# Release steps and account state, personal notes.
+RELEASE.md
