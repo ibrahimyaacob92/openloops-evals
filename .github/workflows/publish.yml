@@ -1,0 +1,33 @@
+name: publish
+
+on:
+    push:
+        tags: ['v*']
+
+permissions:
+    contents: read
+    id-token: write
+
+jobs:
+    publish:
+        runs-on: ubuntu-latest
+        environment: npm
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 24
+                  registry-url: https://registry.npmjs.org
+            - run: npm ci
+            - run: npm test
+            # `prepublishOnly` builds dist. `--provenance` needs `id-token: write` above, which is
+            # what puts the Provenance badge on the npm page.
+            #
+            # NODE_AUTH_TOKEN authenticates the first release, before npm has a package page where
+            # a trusted publisher can be configured. Once this repository is the trusted publisher
+            # of the package, delete the `env` block below and the NPM_TOKEN secret: npm then
+            # authenticates the workflow itself and there is no token to leak or rotate.
+            # See RELEASE.md.
+            - run: npm publish --provenance --access public
+              env:
+                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
